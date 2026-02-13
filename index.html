@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>💕 For Khin 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Parisienne&family=Sacramento&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+            height: -webkit-fill-available;
+            width: 100vw;
+            font-family: 'Great Vibes', cursive;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        /* ========== SURPRISE BOX SCREEN ========== */
+        .surprise-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .surprise-screen.hidden {
+            opacity: 0;
+            transform: scale(1.5);
+            pointer-events: none;
+        }
+
+        .gift-box-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+            animation: boxFloat 3s ease-in-out infinite;
+        }
+
+        .gift-box {
+            position: absolute;
+            bottom: 0;
+            width: 180px;
+            height: 140px;
+            left: 10px;
+            background: linear-gradient(145deg, #ff1744, #d50000);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(255, 23, 68, 0.4), inset 0 -5px 15px rgba(0,0,0,0.2);
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffd700, #ffb300);
+            border-radius: 3px;
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(90deg, #ffd700, #ffb300);
+            border-radius: 3px;
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 200px;
+            height: 50px;
+            background: linear-gradient(145deg, #ff2955, #e01545);
+            border-radius: 12px 12px 4px 4px;
+            box-shadow: 0 -3px 15px rgba(255, 23, 68, 0.3);
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.6s ease;
+            transform-origin: right bottom;
+            z-index: 2;
+        }
+
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffd700, #ffb300);
+            border-radius: 3px;
+        }
+
+        .bow {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            font-size: 50px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            animation: bowPulse 1.5s ease-in-out infinite;
+        }
+
+        .gift-glow {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.6), transparent);
+            border-radius: 50%;
+            animation: glowPulse2 2s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .tap-text {
+            font-family: 'Dancing Script', cursive;
+            color: #ff6b8a;
+            font-size: 24px;
+            margin-top: 40px;
+            animation: tapPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255, 107, 138, 0.5);
+        }
+
+        .tap-hint {
+            font-family: 'Sacramento', cursive;
+            color: #ff4569;
+            font-size: 18px;
+            margin-top: 10px;
+            opacity: 0.7;
+            animation: tapPulse 2s ease-in-out infinite 0.5s;
+        }
+
+        .tap-icon {
+            font-size: 35px;
+            margin-top: 15px;
+            animation: tapBounce 1.5s ease-in-out infinite;
+        }
+
+        .surprise-title {
+            font-family: 'Great Vibes', cursive;
+            color: #ffd700;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .mini-hearts {
+            position: absolute;
+            font-size: 20px;
+            animation: miniFloat 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .bg-star {
+            position: absolute;
+            color: #ffd700;
+            opacity: 0;
+            animation: twinkle 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes boxFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes bowPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.15); }
+        }
+
+        @keyframes tapPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        @keyframes tapBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glowPulse2 {
+            0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.8; transform: translateX(-50%) scale(1.3); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { text-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.3); }
+        }
+
+        @keyframes miniFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-20px) rotate(15deg); opacity: 1; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* ========== EXPLOSION ========== */
+        .explosion-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99;
+            pointer-events: none;
+            display: none;
+        }
+
+        .explosion-particle {
+            position: absolute;
+            animation: explode forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(720deg);
+            }
+        }
+
+        /* ========== VALENTINE SCREEN ========== */
+        .valentine-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: none;
+            overflow: hidden;
+        }
+
+        .valentine-screen.show {
+            display: block;
+        }
+
+        canvas#heartCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+        }
+
+        .message-wrapper {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px 80px 20px;
+            padding-top: max(50px, env(safe-area-inset-top));
+            padding-bottom: max(80px, env(safe-area-inset-bottom));
+        }
+
+        .message-container {
+            text-align: center;
+            max-width: 380px;
+            width: 100%;
+            padding: 15px;
+        }
+
+        .main-heart {
+            font-size: 65px;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px #ff1744) drop-shadow(0 0 60px #ff1744);
+            opacity: 0;
+            animation: heartBeat 1.2s ease-in-out infinite, fadeInScale 1s ease forwards 0.3s;
+        }
+
+        .dear-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 50px;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3);
+            margin: 15px 0 5px 0;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease forwards 1s;
+        }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 44px;
+            color: #ff1744;
+            text-shadow: 0 0 10px #ff1744, 0 0 20px #ff1744, 0 0 40px #ff4569, 0 0 80px #ff1744;
+            margin: 10px 0;
+            opacity: 0;
+            animation: glowPulse 2s ease-in-out infinite alternate, fadeInUp 1.2s ease forwards 1.6s;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            color: #ff6b8a;
+            margin: 15px 0;
+            text-shadow: 0 0 10px #ff6b8a;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease forwards 2.2s;
+        }
+
+        .sparkle-divider {
+            font-size: 18px;
+            letter-spacing: 12px;
+            margin: 15px 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 2.8s;
+        }
+
+        .love-letter {
+            font-family: 'Parisienne', cursive;
+            font-size: 20px;
+            color: #ffb3c1;
+            margin: 20px auto;
+            line-height: 1.9;
+            text-shadow: 0 0 8px rgba(255, 105, 135, 0.5);
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards 3.3s;
+            text-align: center;
+        }
+
+        .love-letter span {
+            display: block;
+            margin: 18px 0;
+        }
+
+        .highlight-line {
+            color: #ffd700;
+            font-size: 22px;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+        }
+
+        .signature-section {
+            margin-top: 30px;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards 5.5s;
+            padding-bottom: 30px;
+        }
+
+        .with-love {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: #ff6b8a;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(255, 107, 138, 0.5);
+        }
+
+        .signature-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 56px;
+            color: #ff1744;
+            text-shadow: 0 0 15px #ff1744, 0 0 30px #ff1744, 0 0 60px rgba(255, 23, 68, 0.4);
+            animation: glowPulse 2s ease-in-out infinite alternate;
+        }
+
+        .kiss-mark {
+            font-size: 38px;
+            margin-top: 10px;
+            display: inline-block;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        .infinity-love {
+            font-family: 'Sacramento', cursive;
+            font-size: 20px;
+            color: #ffd700;
+            margin-top: 12px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .extra-hearts {
+            margin-top: 15px;
+            font-size: 28px;
+            letter-spacing: 8px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 6.5s;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.3); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 10px #ff1744, 0 0 20px #ff1744, 0 0 40px #ff4569; }
+            to { text-shadow: 0 0 20px #ff1744, 0 0 40px #ff1744, 0 0 80px #ff4569, 0 0 120px #ff1744; }
+        }
+
+        /* Falling items */
+        .falling-item {
+            position: fixed;
+            z-index: 25;
+            pointer-events: none;
+            animation: itemFall linear forwards;
+        }
+
+        @keyframes itemFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 1;
+            }
+            85% { opacity: 0.8; }
+            100% {
+                transform: translateY(115vh) rotate(var(--rot, 360deg)) translateX(var(--drift, 30px));
+                opacity: 0;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: max(30px, env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            font-family: 'Dancing Script', cursive;
+            color: rgba(255, 107, 138, 0.7);
+            font-size: 14px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            animation: tapPulse 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator.show {
+            display: flex;
+        }
+
+        .scroll-arrow {
+            font-size: 22px;
+            animation: tapBounce 1.5s ease-in-out infinite;
+        }
+
+        /* Tap to burst hint */
+        .tap-burst-hint {
+            position: fixed;
+            top: max(15px, env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            font-family: 'Sacramento', cursive;
+            color: rgba(255, 107, 138, 0.5);
+            font-size: 14px;
+            display: none;
+            animation: tapPulse 3s ease-in-out infinite;
+        }
+
+        .tap-burst-hint.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SURPRISE BOX SCREEN ===== -->
+    <div class="surprise-screen" id="surpriseScreen">
+        <div class="surprise-title">A Special Surprise For You ✨</div>
+
+        <div class="gift-box-container" id="giftBox">
+            <div class="gift-glow"></div>
+            <div class="bow">🎀</div>
+            <div class="gift-lid" id="giftLid"></div>
+            <div class="gift-box"></div>
+        </div>
+
+        <div class="tap-text">Tap the Gift to Open 💝</div>
+        <div class="tap-hint">made with love, just for you</div>
+        <div class="tap-icon">👆</div>
+
+        <div class="mini-hearts" style="top:12%; left:10%; animation-delay:0s;">💕</div>
+        <div class="mini-hearts" style="top:18%; right:12%; animation-delay:0.5s;">✨</div>
+        <div class="mini-hearts" style="bottom:22%; left:8%; animation-delay:1s;">💗</div>
+        <div class="mini-hearts" style="bottom:18%; right:10%; animation-delay:1.5s;">🌹</div>
+        <div class="mini-hearts" style="top:38%; left:5%; animation-delay:2s;">💖</div>
+        <div class="mini-hearts" style="top:32%; right:5%; animation-delay:0.8s;">🦋</div>
+        <div class="mini-hearts" style="bottom:35%; left:15%; animation-delay:1.2s;">🧸</div>
+        <div class="mini-hearts" style="bottom:32%; right:15%; animation-delay:0.3s;">🍫</div>
+    </div>
+
+    <!-- ===== EXPLOSION CONTAINER ===== -->
+    <div class="explosion-container" id="explosionContainer"></div>
+
+    <!-- ===== VALENTINE SCREEN ===== -->
+    <div class="valentine-screen" id="valentineScreen">
+        <canvas id="heartCanvas"></canvas>
+
+        <div class="message-wrapper" id="messageWrapper">
+            <div class="message-container" id="messageContainer">
+
+                <div class="main-heart">❤️</div>
+
+                <div class="dear-name">Dear Khin,</div>
+
+                <h1 class="title">Happy Valentine's Day</h1>
+
+                <p class="subtitle">~ You Are My Everything ~</p>
+
+                <div class="sparkle-divider">✨ 💕 ✨ 💕 ✨</div>
+
+                <div class="love-letter">
+                    <span>
+                        Every moment with you feels like a beautiful dream
+                        I never want to wake up from.
+                    </span>
+                    <span>
+                        You are my sunshine on cloudy days,
+                        my calm in every storm,
+                        and the reason my heart beats with so much joy.
+                    </span>
+                    <span class="highlight-line">
+                        ✨ You make my world brighter just by being in it ✨
+                    </span>
+                    <span>
+                        In a world of billions, my heart chose you —
+                        and it would choose you again,
+                        in every lifetime, in every universe,
+                        without a single doubt.
+                    </span>
+                    <span>
+                        You are the most beautiful thing
+                        that has ever happened to me.
+                        I promise to love you endlessly,
+                        to hold you close,
+                        and to make you smile every single day.
+                    </span>
+                    <span class="highlight-line">
+                        💕 You are my forever, my always,
+                        and every beautiful thing in between 💕
+                    </span>
+                    <span>
+                        No amount of words could ever express
+                        how deeply and completely I love you.
+                        You are my heart, my soul, my everything.
+                    </span>
+                </div>
+
+                <div class="signature-section">
+                    <div class="with-love">With All My Love,</div>
+                    <div class="signature-name">Arsalaan</div>
+                    <div class="kiss-mark">💋</div>
+                    <div class="infinity-love">My love for you is infinite ∞</div>
+                </div>
+
+                <div class="extra-hearts">💕❤️🧸🍫🌹💕</div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <span>scroll down for more</span>
+        <span class="scroll-arrow">↓</span>
+    </div>
+
+    <!-- Tap hint -->
+    <div class="tap-burst-hint" id="tapHint">tap anywhere for hearts ❤️</div>
+
+    <script>
+        // ====== Create twinkling stars on surprise screen ======
+        const surpriseScreenEl = document.getElementById('surpriseScreen');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'bg-star';
+            star.textContent = '✦';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            star.style.fontSize = (Math.random() * 10 + 6) + 'px';
+            surpriseScreenEl.appendChild(star);
+        }
+
+        // ====== SURPRISE BOX LOGIC ======
+        const giftBox = document.getElementById('giftBox');
+        const giftLid = document.getElementById('giftLid');
+        const valentineScreen = document.getElementById('valentineScreen');
+        const explosionContainer = document.getElementById('explosionContainer');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        const tapHint = document.getElementById('tapHint');
+        let boxOpened = false;
+        let tapCount = 0;
+
+        function handleBoxTap(e) {
+            if (e) e.preventDefault();
+            if (boxOpened) return;
+            tapCount++;
+
+            // Haptic
+            if (navigator.vibrate) navigator.vibrate(50);
+
+            // Shake effect — bigger each tap
+            const shakeAngle = (Math.random() - 0.5) * (10 + tapCount * 5);
+            const scaleUp = 1 + tapCount * 0.04;
+            giftBox.style.transition = 'transform 0.15s ease';
+            giftBox.style.animation = 'none';
+            giftBox.style.transform = `rotate(${shakeAngle}deg) scale(${scaleUp})`;
+
+            setTimeout(() => {
+                giftBox.style.transform = `rotate(${-shakeAngle * 0.5}deg) scale(${scaleUp})`;
+            }, 150);
+            setTimeout(() => {
+                giftBox.style.transform = '';
+                giftBox.style.transition = '';
+                giftBox.style.animation = 'boxFloat 3s ease-in-out infinite';
+            }, 300);
+
+            // Small burst each tap
+            createSmallBurst();
+
+            // Open on 3rd tap
+            if (tapCount >= 3) {
+                openGift();
+            }
+        }
+
+        giftBox.addEventListener('click', handleBoxTap);
+        giftBox.addEventListener('touchstart', handleBoxTap, { passive: false });
+
+        function createSmallBurst() {
+            const emojis = ['💕', '✨', '💗', '⭐', '🌟', '💖'];
+            explosionContainer.style.display = 'block';
+            for (let i = 0; i < 8; i++) {
+                const p = document.createElement('div');
+                p.className = 'explosion-particle';
+                p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.left = '50%';
+                p.style.top = '42%';
+                p.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                p.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                p.style.setProperty('--ty', (Math.random() - 0.5) * 200 + 'px');
+                p.style.animationDuration = '0.9s';
+                explosionContainer.appendChild(p);
+                setTimeout(() => p.remove(), 900);
+            }
+        }
+
+        function openGift() {
+            boxOpened = true;
+
+            // Haptic
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
+
+            // Lid flies off
+            giftLid.style.transform = 'rotate(-120deg) translateY(-80px)';
+            giftLid.style.opacity = '0';
+
+            // MASSIVE explosion
+            explosionContainer.style.display = 'block';
+            const emojis = ['❤️', '💕', '💗', '💖', '💝', '🌹', '✨', '⭐', '🎀', '🍫', '🧸',
+                           '💋', '🦋', '🌸', '💐', '🎉', '🎊', '💎', '🌟', '🥰', '😘', '🍬', '🍭'];
+
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.className = 'explosion-particle';
+                    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    p.style.left = '50%';
+                    p.style.top = '40%';
+                    p.style.fontSize = (Math.random() * 28 + 18) + 'px';
+                    const angle = (Math.PI * 2 * i) / 60 + (Math.random() - 0.5) * 0.5;
+                    const distance = Math.random() * 350 + 80;
+                    p.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                    p.style.setProperty('--ty', Math.sin(angle) * distance - 80 + 'px');
+                    p.style.animationDuration = (Math.random() * 1 + 1.2) + 's';
+                    explosionContainer.appendChild(p);
+                    setTimeout(() => p.remove(), 2500);
+                }, i * 25);
+            }
+
+            // Transition to valentine screen
+            setTimeout(() => {
+                document.getElementById('surpriseScreen').classList.add('hidden');
+            }, 800);
+
+            setTimeout(() => {
+                valentineScreen.classList.add('show');
+                initCanvas();
+                startFallingItems();
+
+                // Show hints after message loads
+                setTimeout(() => {
+                    scrollIndicator.classList.add('show');
+                    tapHint.classList.add('show');
+                }, 4000);
+
+                // Hide scroll indicator after scrolling
+                const wrapper = document.getElementById('messageWrapper');
+                wrapper.addEventListener('scroll', () => {
+                    scrollIndicator.classList.remove('show');
+                }, { once: true });
+
+            }, 1500);
+
+            setTimeout(() => {
+                explosionContainer.style.display = 'none';
+                explosionContainer.innerHTML = '';
+            }, 3500);
+        }
+
+        // ====== FALLING ITEMS ======
+        function startFallingItems() {
+            const items = [
+                '🍫', '🍫', '🍫', '🍫',
+                '🧸', '🧸', '🧸', '🧸',
+                '❤️', '💕', '💗', '💖', '💝',
+                '🌹', '🌹', '🌹',
+                '🌸', '🦋',
+                '✨', '⭐', '🌟',
+                '💎', '🎀',
+                '🍬', '🍭',
+                '💐', '🥀',
+                '💋', '💋',
+            ];
+
+            function createFallingItem() {
+                const item = document.createElement('div');
+                item.className = 'falling-item';
+                item.textContent = items[Math.floor(Math.random() * items.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = (Math.random() * 22 + 14) + 'px';
+                const duration = Math.random() * 5 + 5;
+                item.style.animationDuration = duration + 's';
+                item.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+                item.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+                item.style.opacity = (Math.random() * 0.3 + 0.6);
+                document.body.appendChild(item);
+                setTimeout(() => item.remove(), (duration + 1) * 1000);
+            }
+
+            // Initial burst
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createFallingItem, i * 80);
+            }
+
+            // Continuous
+            setInterval(createFallingItem, 400);
+        }
+
+        // ====== HEART PARTICLE CANVAS ======
+        function initCanvas() {
+            const canvas = document.getElementById('heartCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            class Heart {
+                constructor() { this.reset(true); }
+                reset(initial) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = initial ? Math.random() * canvas.height : canvas.height + Math.random() * 100;
+                    this.size = Math.random() * 15 + 5;
+                    this.speedY = Math.random() * 1.5 + 0.4;
+                    this.speedX = (Math.random() - 0.5) * 0.6;
+                    this.opacity = Math.random() * 0.4 + 0.2;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+                    this.wobble = Math.random() * Math.PI * 2;
+                    this.wobbleSpeed = Math.random() * 0.02 + 0.008;
+                    this.wobbleAmt = Math.random() * 1.5 + 0.3;
+                    const colors = [
+                        [255,23,68],[255,82,82],[255,105,135],[233,30,99],
+                        [244,67,54],[255,64,129],[183,28,28],[255,138,160]
+                    ];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.pulse = Math.random() * Math.PI * 2;
+                    this.pulseSpd = Math.random() * 0.04 + 0.015;
+                }
+                drawShape(x, y, s) {
+                    ctx.beginPath();
+                    const t = s * 0.3;
+                    ctx.moveTo(x, y + t);
+                    ctx.bezierCurveTo(x, y, x - s/2, y, x - s/2, y + t);
+                    ctx.bezierCurveTo(x - s/2, y + (s+t)/2, x, y + (s+t)/1.2, x, y + s);
+                    ctx.bezierCurveTo(x, y + (s+t)/1.2, x + s/2, y + (s+t)/2, x + s/2, y + t);
+                    ctx.bezierCurveTo(x + s/2, y, x, y, x, y + t);
+                    ctx.closePath();
+                }
+                update() {
+                    this.y -= this.speedY;
+                    this.wobble += this.wobbleSpeed;
+                    this.x += Math.sin(this.wobble) * this.wobbleAmt + this.speedX;
+                    this.rotation += this.rotationSpeed;
+                    this.pulse += this.pulseSpd;
+                    if (this.y < -50) this.reset(false);
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    const ps = 1 + Math.sin(this.pulse) * 0.12;
+                    ctx.scale(ps, ps);
+                    const [r,g,b] = this.color;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = `rgba(${r},${g},${b},${this.opacity})`;
+                    ctx.fillStyle = `rgba(${r},${g},${b},${this.opacity})`;
+                    this.drawShape(0, -this.size/2, this.size);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            class Sparkle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.opacity = 0;
+                    this.maxOp = Math.random() * 0.6 + 0.2;
+                    this.fadeSpd = Math.random() * 0.015 + 0.004;
+                    this.fadingIn = true;
+                }
+                update() {
+                    if (this.fadingIn) { this.opacity += this.fadeSpd; if (this.opacity >= this.maxOp) this.fadingIn = false; }
+                    else { this.opacity -= this.fadeSpd; if (this.opacity <= 0) this.reset(); }
+                }
+                draw() {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255,255,255,${this.opacity})`;
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = `rgba(255,200,220,${this.opacity})`;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // Monroe Heart
+            const monroeParticles = [];
+            const numMP = 130;
+            let monroePulse = 0;
+            let monroeScale = Math.min(canvas.width, canvas.height) * 0.22;
+
+            for (let i = 0; i < numMP; i++) {
+                monroeParticles.push({
+                    t: (i / numMP) * Math.PI * 2,
+                    off: Math.random() * 5 - 2.5,
+                    sz: Math.random() * 2.2 + 1,
+                    spd: Math.random() * 0.002 + 0.001,
+                    op: Math.random() * 0.35 + 0.35,
+                    ph: Math.random() * Math.PI * 2,
+                });
+            }
+
+            function getHeartPt(t, sc) {
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t));
+                return { x: x*sc/16 + canvas.width/2, y: y*sc/16 + canvas.height/2 - 20 };
+            }
+
+            function drawMonroe() {
+                monroePulse += 0.02;
+                monroeScale = Math.min(canvas.width, canvas.height) * 0.22;
+                const ps = monroeScale + Math.sin(monroePulse) * 8;
+
+                monroeParticles.forEach(p => {
+                    p.ph += p.spd;
+                    const pt = getHeartPt(p.t, ps);
+                    const wx = Math.sin(p.ph * 3) * p.off;
+                    const wy = Math.cos(p.ph * 2) * p.off;
+                    const co = p.op * (0.6 + Math.sin(p.ph) * 0.4);
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(pt.x + wx, pt.y + wy, p.sz, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255,23,68,${co})`;
+                    ctx.shadowBlur = 18;
+                    ctx.shadowColor = `rgba(255,23,68,${co * 0.7})`;
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Inner glow
+                ctx.save();
+                const g = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 0, canvas.width/2, canvas.height/2, ps);
+                g.addColorStop(0, `rgba(255,23,68,${0.02 + Math.sin(monroePulse)*0.012})`);
+                g.addColorStop(0.5, 'rgba(255,23,68,0.006)');
+                g.addColorStop(1, 'rgba(255,23,68,0)');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.restore();
+            }
+
+            const hearts = [];
+            const sparkles = [];
+            for (let i = 0; i < 40; i++) hearts.push(new Heart());
+            for (let i = 0; i < 70; i++) sparkles.push(new Sparkle());
+
+            // Touch/click to burst hearts
+            function burstHearts(cx, cy) {
+                for (let i = 0; i < 8; i++) {
+                    const h = new Heart();
+                    h.x = cx;
+                    h.y = cy;
+                    h.speedY = Math.random() * 4 + 2;
+                    h.speedX = (Math.random() - 0.5) * 5;
+                    h.size = Math.random() * 14 + 8;
+                    h.opacity = Math.random() * 0.4 + 0.5;
+                    hearts.push(h);
+                }
+                while (hearts.length > 100) hearts.shift();
+            }
+
+            canvas.addEventListener('touchstart', (e) => {
+                const touch = e.touches[0];
+                burstHearts(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            canvas.addEventListener('click', (e) => {
+                burstHearts(e.clientX, e.clientY);
+            });
+
+            // Initial clear
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            function animate() {
+                ctx.fillStyle = 'rgba(0,0,0,0.07)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                drawMonroe();
+                sparkles.forEach(s => { s.update(); s.draw(); });
+                hearts.forEach(h => { h.update(); h.draw(); });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
